@@ -6,6 +6,8 @@
 
 ## Русский
 
+**5 000 Klei Points и анимация** — награда за прохождение финала головоломки Вагстаффа по [руководству sant rise](https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756).
+
 **[Последняя версия скрипта](https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js)** · [История изменений](CHANGELOG.md)
 
 Для обновления откройте ссылку выше, подтвердите обновление в Tampermonkey и перезагрузите страницу игры. Если в Tampermonkey включены автоматические обновления, расширение проверяет эту же ссылку. После обновления выберите первый незавершённый этап.
@@ -37,6 +39,8 @@
 Скрипт неофициальный. Маршруты проверены на тестовой странице в Chromium. Полное прохождение на аккаунте Klei и получение наград не проверялись.
 
 ## English
+
+According to [sant rise’s guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756), completing the finale of Wagstaff’s puzzle earns you **5,000 Klei Points and an animation**.
 
 **[Latest script](https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js)** · [Changelog](CHANGELOG.md)
 
