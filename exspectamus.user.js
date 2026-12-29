@@ -2,7 +2,7 @@
 // @name         Exspectamus — головоломка Вагстаффа
 // @name:en      Exspectamus — Wagstaff’s Puzzle
 // @namespace    skriptomaniya.klei
-// @version      1.1.1
+// @version      1.2.0
 // @homepageURL  https://github.com/TheChakOff/exspectamus
 // @supportURL   https://github.com/TheChakOff/exspectamus/issues
 // @downloadURL  https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js
@@ -202,11 +202,46 @@ async function waitForReady(timeout = 10000) {
     }
     throw new PuzzleError('Игра ещё загружается. Повторите этап позже.', 'The game is still loading. Try this stage again later.');
 }
-function highlightClick(x, y) {
-    const dot = document.createElement('div');
-    dot.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(255,0,0,0.5);border:2px solid red;pointer-events:none;z-index:999999;animation:exspPulse 0.5s ease-out;`;
-    document.body.appendChild(dot);
-    setTimeout(() => dot.remove(), 500);
+// Center only when the target leaves the comfortable viewing area. The comic
+// can scroll inside a nested container or in the document itself.
+function followPoint(element, point) {
+    if (!follow.checked) return;
+    for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        const viewport = parent === document.scrollingElement;
+        const css = getComputedStyle(parent);
+        const canX = viewport || (parent.scrollWidth > parent.clientWidth && /auto|scroll|overlay/.test(css.overflowX));
+        const canY = viewport || (parent.scrollHeight > parent.clientHeight && /auto|scroll|overlay/.test(css.overflowY));
+        if (!canX && !canY) continue;
+        const rect = parent.getBoundingClientRect();
+        const top = viewport ? 0 : rect.top + parent.clientTop;
+        const left = viewport ? 0 : rect.left + parent.clientLeft;
+        const height = viewport ? innerHeight : parent.clientHeight;
+        const width = viewport ? innerWidth : parent.clientWidth;
+        const target = point();
+        const dx = target.x - left - width / 2;
+        const dy = target.y - top - height / 2;
+        const scrollX = canX && Math.abs(dx) > width * 0.4 ? dx : 0;
+        const scrollY = canY && Math.abs(dy) > height * 0.32 ? dy : 0;
+        if (scrollX || scrollY) {
+            (viewport ? window : parent).scrollBy({top: scrollY, left: scrollX, behavior: 'instant'});
+        }
+        if (viewport) break;
+    }
+}
+
+let markerTimer;
+function placeMarker({x, y}) {
+    clearTimeout(markerTimer);
+    marker.style.left = x + 'px';
+    marker.style.top = y + 'px';
+    const box = host.getBoundingClientRect();
+    controls.style.opacity = follow.checked && x >= box.left - 20 && y <= box.bottom + 20 ? '0.18' : '1';
+    marker.hidden = false;
+}
+
+function clearMarker() {
+    marker.hidden = true;
+    controls.style.opacity = '1';
 }
 
 function highlightDrag(startX, startY, endX, endY) {
@@ -219,7 +254,7 @@ function highlightDrag(startX, startY, endX, endY) {
 }
 
 const style = document.createElement('style');
-style.textContent = `@keyframes exspPulse { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(2); opacity: 0; } } @keyframes exspDragFade { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }`;
+style.textContent = `@keyframes exspDragFade { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }`;
 document.head.appendChild(style);
 
 // ==================== Smart Error-Prevention Guard System ====================
@@ -270,13 +305,24 @@ async function simulateClick({page, panel, x, y, wait = 1000, skipNav = false, s
     const selector = `#page${page}panel${panel}`;
     const element = await waitForElement(selector);
     if (getCurrentPage() !== String(page)) throw new PuzzleError('Сменилась комната. Повторите этап.', 'The room changed. Retry this stage.');
-    const rect = element.getBoundingClientRect();
-    const clientX = rect.left + rect.width * x / 100;
-    const clientY = rect.top + rect.height * y / 100;
-
-    highlightClick(clientX, clientY);
-
-    element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: clientX, clientY: clientY, view: window }));
+    const point = () => {
+        const rect = element.getBoundingClientRect();
+        return {x: rect.left + rect.width * x / 100, y: rect.top + rect.height * y / 100};
+    };
+    if (follow.checked) {
+        followPoint(element, point);
+        placeMarker(point());
+        await sleep(240);
+    }
+    checkStop();
+    if (!element.isConnected || !element.offsetWidth || !element.offsetHeight || getCurrentPage() !== String(page)) {
+        throw new PuzzleError('Картинка изменилась. Повторите этап.', 'The panel changed. Retry this stage.');
+    }
+    const {x: clientX, y: clientY} = point();
+    placeMarker({x: clientX, y: clientY});
+    marker.animate([{transform: 'scale(.7)'}, {transform: 'scale(1.6)', opacity: 0}], 450);
+    element.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX, clientY, view: window }));
+    markerTimer = setTimeout(clearMarker, 450);
 
     await waitForReady();
     await sleep(wait);
@@ -293,10 +339,6 @@ async function simulateDrag({page, id, startCoord, endCoord, wait = 1500, skipNa
     if (getCurrentPage() !== String(page)) throw new PuzzleError('Сменилась комната. Повторите этап.', 'The room changed. Retry this stage.');
     const element = document.getElementById(id);
     if (!element) throw new PuzzleError(`Не найден элемент ${id}`, 'Element not found · ' + id);
-
-    // Center the target element in the viewport to avoid coordinate errors near the edges.
-    element.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
-    await sleep(100);
 
     const tagName = element.tagName.toLowerCase();
     const isDial = tagName === 'goggles-dial';
@@ -342,10 +384,8 @@ async function simulateDrag({page, id, startCoord, endCoord, wait = 1500, skipNa
         };
     };
 
-    let start = getCoords(startCoord);
-    let end = getCoords(endCoord);
-
-    highlightDrag(start.x, start.y, end.x, end.y);
+    followPoint(element, () => getCoords(startCoord));
+    await sleep(100);
 
     // Temporarily lock page scrolling.
     const prevDocOverflow = document.documentElement.style.overflow;
@@ -383,8 +423,13 @@ async function simulateDrag({page, id, startCoord, endCoord, wait = 1500, skipNa
         }));
     };
 
-    let pointer = start;
+    let pointer;
     try {
+        // Locking the scrollbar may have changed the width of the panel.
+        const start = getCoords(startCoord);
+        const end = getCoords(endCoord);
+        highlightDrag(start.x, start.y, end.x, end.y);
+        pointer = start;
         // Press down.
         fireEvent('down', start.x, start.y, 1);
         await sleep(50);
@@ -394,7 +439,7 @@ async function simulateDrag({page, id, startCoord, endCoord, wait = 1500, skipNa
         await sleep(100);
     } finally {
         try {
-            fireEvent('up', pointer.x, pointer.y, 0);
+            if (pointer) fireEvent('up', pointer.x, pointer.y, 0);
         } finally {
             SHIELD_EVENTS.forEach(type => window.removeEventListener(type, blockRealEvents, true));
             document.documentElement.style.overflow = prevDocOverflow;
@@ -1540,7 +1585,12 @@ root.innerHTML = `
     button,select {font:inherit;border:1px solid #666;background:#35383f;color:inherit;
         border-radius:6px;padding:7px;cursor:pointer;min-width:0}
     select {width:100%}
-    div {display:flex;gap:7px}
+    label {display:flex;align-items:center;gap:6px;cursor:pointer}
+    input {accent-color:#ffd58a}
+    #marker {position:fixed;pointer-events:none;width:32px;height:32px;margin:-19px;
+        border:3px solid #ffe267;border-radius:50%;box-shadow:0 0 0 2px #291600, inset 0 0 0 2px #291600;
+        background:radial-gradient(circle,#fff 0 3px,#c43300 4px 6px,transparent 7px)}
+    section > div {display:flex;gap:7px}
     button {flex:1}
     #auto {color:#221c13;background:#ffd58a;font-weight:600}
     #stop {background:#963f35;width:100%}
@@ -1562,13 +1612,14 @@ root.innerHTML = `
             <option value="stamps"></option>
         </select>
         <select id="stage"></select>
+        <label><input id="follow" type="checkbox" checked><span id="follow-label"></span></label>
         <div><button id="once"></button><button id="auto"></button></div>
         <button id="stop" hidden></button>
         <output aria-live="polite"></output>
         <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756" target="_blank" rel="noopener noreferrer"></a>
 
     </section>
-</details>`;
+</details><div id="marker" hidden></div>`;
 document.body.append(host);
 const route = root.querySelector('#route');
 const stage = root.querySelector('#stage');
@@ -1578,6 +1629,14 @@ const auto = root.querySelector('#auto');
 const stop = root.querySelector('#stop');
 const key = 'exspectamus-helper.selection';
 const languageSelect = root.querySelector('#language');
+const marker = root.querySelector('#marker');
+const controls = root.querySelector('details');
+const follow = root.querySelector('#follow');
+const followKey = 'exspectamus-helper.follow';
+try { follow.checked = localStorage.getItem(followKey) !== 'off'; } catch {}
+follow.onchange = () => {
+    try { localStorage.setItem(followKey, follow.checked ? 'on' : 'off'); } catch {}
+};
 let message = text('', '');
 
 function show(ru, en) {
@@ -1588,6 +1647,7 @@ function show(ru, en) {
 function renderLanguage() {
     host.lang = language;
     languageSelect.value = language;
+    root.querySelector('#follow-label').textContent = text('Следить за нажатиями', 'Follow clicks')[language];
     route.setAttribute('aria-label', text('Маршрут', 'Route')[language]);
     stage.setAttribute('aria-label', text('Начальный этап', 'Starting stage')[language]);
     route.options[0].text = text('Весь гайд с марками', 'Full guide with stamps')[language];
@@ -1706,6 +1766,7 @@ async function start(continuous) {
 
         if (!run.signal.aborted) console.error('[Exspectamus]', error);
     } finally {
+        clearMarker();
         run = null;
         once.disabled = auto.disabled = route.disabled = stage.disabled = false;
         stop.hidden = true;

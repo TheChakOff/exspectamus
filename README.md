@@ -16,6 +16,8 @@
 4. На панели **Exspectamus** справа вверху выберите **RU · Русский**, маршрут и первый непройденный этап. Номера в панели отличаются от номеров на [скриншотах sant rise](https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756).
 5. Нажмите **Один этап** или **До конца**. Для остановки нажмите **Esc** или **Остановить**.
 
+**Следить за нажатиями** включено по умолчанию. Страница прокручивается к цели, а жёлтое кольцо показывает место будущего клика. Снимите галочку, чтобы прокручивать страницу самостоятельно. Браузер запомнит выбор.
+
 | Маршрут | Что входит |
 | --- | --- |
 | Весь гайд с марками | 45 этапов от окна и песочных часов до финала и дополнительных марок. |
@@ -41,6 +43,8 @@ This Tampermonkey userscript helps you solve Wagstaff’s puzzle. Choose one of 
 3. Open [Klei’s puzzle](https://exspectamus.dontstarvetogether.com/), sign in and reload the tab.
 4. In the **Exspectamus** panel at the top right, choose **EN · English**, a route and your first unfinished stage. The stage numbers differ from those in [the screenshots by sant rise](https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756).
 5. Click **One stage** or **Run to end**. Press **Esc** or click **Stop** to interrupt a run.
+
+**Follow clicks** is on by default. The page scrolls to the target and a yellow ring shows where the script is about to click. Uncheck the box to scroll manually. Your browser remembers the setting.
 
 | Route | What to expect |
 | --- | --- |
