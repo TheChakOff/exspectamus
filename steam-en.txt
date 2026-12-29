@@ -38,7 +38,7 @@ Stage numbers in the panel differ from the numbers in the original screenshots. 
 [/list]
 
 [h2]How to see where the script clicks[/h2]
-Version 1.2.0 adds a [b]Follow clicks[/b] checkbox to the panel. It’s on by default. The page scrolls to each target and stays still when the target is already in clear view.
+[b]Follow clicks[/b] is on by default. The page scrolls to each target and stays still when the target is already in clear view.
 [list]
 [*]A [b]yellow ring[/b] shows where the script is about to click and pulses as it clicks.
 [*]A [b]blue line[/b] shows the start and end points of each drag.
@@ -53,6 +53,9 @@ Press [b]Esc[/b] or click [b]Stop[/b] to interrupt a run. The current tab rememb
 After the tuning fork sequence, [b]click the portal at the bottom of the comic yourself[/b] to finish collecting the stamp.
 
 If the script stops, compare your scene with the screenshots in the original guide. When reporting a problem in the comments, include the stage name, your browser and the message shown in the panel. This is an unofficial script. Changes to Klei’s website may affect individual steps. Klei handles all rewards.
+
+[h2]Updates[/h2]
+The script link under Installation always points to the latest version. To update manually, open it, confirm the update in Tampermonkey and reload the puzzle page. [url=https://github.com/TheChakOff/exspectamus/blob/main/CHANGELOG.md]View the changelog on GitHub[/url].
 
 [h2]Credits and source code[/h2]
 [list]

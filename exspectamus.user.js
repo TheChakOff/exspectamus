@@ -2,7 +2,7 @@
 // @name         Exspectamus — головоломка Вагстаффа
 // @name:en      Exspectamus — Wagstaff’s Puzzle
 // @namespace    skriptomaniya.klei
-// @version      1.2.0
+// @version      1.2.1
 // @homepageURL  https://github.com/TheChakOff/exspectamus
 // @supportURL   https://github.com/TheChakOff/exspectamus/issues
 // @downloadURL  https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js
@@ -1324,10 +1324,14 @@ const stages = [
                 {x: 50, y: 70}, {x: 35, y: 64}, {x: 29, y: 50}, {x: 35, y: 35}
             ];
 
+            const background = el => el ? getComputedStyle(el).backgroundImage.toUpperCase() : 'NONE';
             await waitForElement('#page3panel101');
             let pending = 0;
+            let missing = 0;
             for (let presses = 0; ; ) {
                 let selected = 0;
+                let empty = 0;
+                let unknown;
                 checkStop();
                 if (presses >= 64) throw new PuzzleError('Шлем не реагирует. Проверьте порядок воспоминаний.', 'The helmet is not responding. Check the memory order.');
                 let candidates = [];
@@ -1336,26 +1340,44 @@ const stages = [
                     const imgEl = document.getElementById(`page3panel101-image-${i}`);
                     if (!tubeEl) continue;
 
-                    const bgStr = tubeEl.style.backgroundImage;
-                    const imgStr = imgEl?.style.backgroundImage || '';
-
-                    let status = "unknown";
-                    if (bgStr.includes(S_UN)) status = "unselected";
-                    else if (bgStr.includes(S_SEL)) {
-                        status = "selected";
+                    const bgStr = background(tubeEl);
+                    if (bgStr.includes(S_BRO)) continue;
+                    if (bgStr.includes(S_SEL)) {
                         selected++;
+                        continue;
                     }
-                    else if (bgStr.includes(S_BRO)) status = "broken";
 
-                    const shortHash = imgStr.split('/').pop().replace('")', '').substring(0, 5);
-
-                    if (status === 'unknown' || (status === 'unselected' && !priorityMap.includes(shortHash))) {
-                        throw new PuzzleError('Не удалось распознать воспоминание № ' + i + '. Проверьте шлем вручную.', 'Could not identify memory #' + i + '. Check the helmet manually.');
+                    // A spent slot may retain its frame but lose or hide its image.
+                    const imgStr = background(imgEl);
+                    if (!imgEl || imgStr === 'NONE' || !imgEl.getClientRects().length ||
+                        getComputedStyle(imgEl).visibility === 'hidden' || getComputedStyle(imgEl).opacity === '0') {
+                        empty |= 1 << (i - 1);
+                        continue;
                     }
-                    if (status === "unselected") {
-                        candidates.push({ index: i, priority: priorityMap.indexOf(shortHash), pos: tubePositions[i - 1] });
+                    const shortHash = imgStr.split('/').pop().slice(0, 5);
+                    const priority = priorityMap.indexOf(shortHash);
+                    if (!bgStr.includes(S_UN) || priority < 0) {
+                        unknown = {i, frame: bgStr.match(/[A-F0-9]{5}/)?.[0] ?? '?',
+                            image: /^[A-Z0-9]{5}$/.test(shortHash) ? shortHash : '?'};
+                        break;
                     }
+                    candidates.push({priority, pos: tubePositions[i - 1]});
                 }
+
+                // Give the game time to replace images before ranking a new round.
+                if (unknown || (empty & ~missing)) {
+                    if (pending++ < 5) {
+                        await sleep(300);
+                        continue;
+                    }
+                    if (unknown) {
+                        const ref = '#' + unknown.i + ' (' + unknown.frame + '/' + unknown.image + ')';
+                        throw new PuzzleError('Не удалось распознать воспоминание ' + ref + '. Проверьте шлем вручную.',
+                            'Could not identify memory ' + ref + '. Check the helmet manually.');
+                    }
+                    pending = 0;
+                }
+                missing = empty;
 
                 if (candidates.length > 0) {
                     pending = 0;

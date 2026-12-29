@@ -6,6 +6,10 @@
 
 ## Русский
 
+**[Последняя версия скрипта](https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js)** · [История изменений](CHANGELOG.md)
+
+Для обновления откройте ссылку выше, подтвердите обновление в Tampermonkey и перезагрузите страницу игры. Если в Tampermonkey включены автоматические обновления, расширение проверяет эту же ссылку. После обновления выберите первый незавершённый этап.
+
 Скрипт для Tampermonkey помогает пройти головоломку Вагстаффа. Выберите один из 45 этапов или запустите маршрут с того места, где остановились.
 
 ### Установка и запуск
@@ -33,6 +37,10 @@
 Скрипт неофициальный. Маршруты проверены на тестовой странице в Chromium. Полное прохождение на аккаунте Klei и получение наград не проверялись.
 
 ## English
+
+**[Latest script](https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js)** · [Changelog](CHANGELOG.md)
+
+To update manually, open the link above, confirm the update in Tampermonkey and reload the puzzle page. If automatic updates are enabled, Tampermonkey checks the same URL. Select your first unfinished stage after updating.
 
 This Tampermonkey userscript helps you solve Wagstaff’s puzzle. Choose one of 45 stages or run a route from where you left off.
 
