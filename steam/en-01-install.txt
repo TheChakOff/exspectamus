@@ -1,0 +1,13 @@
+[h1]Exspectamus — how to solve Wagstaff’s puzzle[/h1]
+This Tampermonkey script can solve a single puzzle or run an entire route. If you’ve already started, choose your first unfinished scene. You can change the panel language during a run.
+
+[h2]Installation[/h2]
+[olist]
+[*]Install [url=https://www.tampermonkey.net/?locale=en]Tampermonkey[/url] in your desktop browser.
+[*]Open the [url=https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js]Exspectamus script[/url] and click [b]Install[/b] in Tampermonkey.
+[*]Open [url=https://exspectamus.dontstarvetogether.com/]the puzzle on Klei’s website[/url] and sign in to your account. Refresh the page if the puzzle is already open.
+[*]Look for the [b]Exspectamus[/b] panel in the upper right. Use the first menu to select [b]EN · English[/b] or [b]RU · Русский[/b]. You can switch languages during a run. Your browser remembers your choice.
+[*]Choose a route and a starting stage. Click [b]One stage[/b] for just that stage or [b]Run to end[/b] to continue through the route.
+[/olist]
+
+Try one stage first if you want to see how the script works. Press [b]Esc[/b] to stop.

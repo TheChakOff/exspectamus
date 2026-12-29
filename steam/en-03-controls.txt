@@ -1,0 +1,14 @@
+[h2]How to see where the script clicks[/h2]
+[b]Follow clicks[/b] is on by default. The page scrolls to each target and stays still when the target is already in clear view.
+[list]
+[*]A [b]yellow ring[/b] shows where the script is about to click and pulses as it clicks.
+[*]A [b]blue line[/b] shows the start and end points of each drag.
+[/list]
+Prefer to scroll through the comic yourself? Uncheck [b]Follow clicks[/b] at any time. The script keeps running and your browser remembers the setting.
+
+[h2]During a run[/h2]
+Keep the tab open and avoid clicking the comic while the script is running. When the panel says it’s waiting for the cricket, keep the mouse still for up to three minutes.
+
+Press [b]Esc[/b] or click [b]Stop[/b] to interrupt a run. The current tab remembers the selected stage. Starting again repeats that stage from the beginning. If you finished it manually, select the next stage.
+
+After the tuning fork sequence, [b]click the portal at the bottom of the comic yourself[/b] to finish collecting the stamp.

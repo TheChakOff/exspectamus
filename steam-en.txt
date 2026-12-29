@@ -6,9 +6,7 @@ A Tampermonkey script with an English and Russian interface. Run a single stage,
 
 Guide text (BBCode)
 [h1]Exspectamus — how to solve Wagstaff’s puzzle[/h1]
-Stuck on the lenses, robot assembly or memory helmet? Choose the stage and click [b]One stage[/b]. To keep going from that point through the rest of your route, click [b]Run to end[/b].
-
-This script follows the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756]Expectamus Puzzle ARG Guide by sant rise[/url]. If you’re unsure where to resume, compare your current scene with the screenshots in the original guide. Thanks to sant rise for documenting the puzzle!
+This Tampermonkey script can solve a single puzzle or run an entire route. If you’ve already started, choose your first unfinished scene. You can change the panel language during a run.
 
 [h2]Installation[/h2]
 [olist]
@@ -16,26 +14,24 @@ This script follows the [url=https://steamcommunity.com/sharedfiles/filedetails/
 [*]Open the [url=https://raw.githubusercontent.com/TheChakOff/exspectamus/main/exspectamus.user.js]Exspectamus script[/url] and click [b]Install[/b] in Tampermonkey.
 [*]Open [url=https://exspectamus.dontstarvetogether.com/]the puzzle on Klei’s website[/url] and sign in to your account. Refresh the page if the puzzle is already open.
 [*]Look for the [b]Exspectamus[/b] panel in the upper right. Use the first menu to select [b]EN · English[/b] or [b]RU · Русский[/b]. You can switch languages during a run. Your browser remembers your choice.
-[*]Choose a route and a starting stage. The script waits for you to press a start button.
+[*]Choose a route and a starting stage. Click [b]One stage[/b] for just that stage or [b]Run to end[/b] to continue through the route.
 [/olist]
+
+Try one stage first if you want to see how the script works. Press [b]Esc[/b] to stop.
 
 [h2]Which route should I choose?[/h2]
 [list]
-[*][b]Full guide with stamps[/b] covers 45 stages, including the mixtures, radio, lenses, petals, laboratory and optional puzzles.
+[*][b]Full guide with stamps[/b] covers the mixtures, radio, lenses, petals, laboratory and optional puzzles.
 [*][b]Shortcut to the finale[/b] starts outside the building at night. After the hatch and bowl, the script goes straight to the piano clock. Choose the full route if you want to assemble the radio and unlock B.U.D.D.Y.
-[*][b]Stamps only[/b] covers the remaining radio parts, 22 radio combinations, the oscilloscope, resin bucket and tuning fork. You’ll need the magnifier, the first five radio parts and access to the lab.
+[*][b]Stamps only[/b] covers the remaining radio parts, radio combinations, the oscilloscope, resin bucket and tuning fork. You’ll need the magnifier, the first five radio parts and access to the lab.
 [/list]
 
 [h2]Where should I resume?[/h2]
-Stage numbers in the panel differ from the numbers in the original screenshots. Here’s how to find a few key scenes on the full route.
-[list]
-[*]Guide step 16 → [b]12. Wagstaff at night[/b]
-[*]Step 25 → [b]20. Hatch and bowl[/b]
-[*]Step 31 → [b]26. Intercom[/b]
-[*]Step 41 → [b]31. Lenses[/b]
-[*]Step 53 → [b]36. Piano clock[/b]
-[*]Helmet from Memories → [b]41. Memory helmet[/b]
-[/list]
+Compare your scene with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756]screenshots in the guide by sant rise[/url]. Choose a stage by name. The numbers in the screenshots and the script differ.
+
+For example, if you see vials around a helmet, select [b]Memory helmet[/b] and click [b]One stage[/b]. If a stage is missing from the menu, switch to the full route.
+
+Selecting a stage does not unlock rooms or items. If a room is still locked, finish the preceding puzzle first.
 
 [h2]How to see where the script clicks[/h2]
 [b]Follow clicks[/b] is on by default. The page scrolls to each target and stays still when the target is already in clear view.
@@ -43,7 +39,7 @@ Stage numbers in the panel differ from the numbers in the original screenshots. 
 [*]A [b]yellow ring[/b] shows where the script is about to click and pulses as it clicks.
 [*]A [b]blue line[/b] shows the start and end points of each drag.
 [/list]
-Prefer to scroll through the comic yourself? Uncheck [b]Follow clicks[/b] at any time. The script keeps running and your browser remembers the setting. If the checkbox is missing, update the script using the link under Installation and reload the puzzle page.
+Prefer to scroll through the comic yourself? Uncheck [b]Follow clicks[/b] at any time. The script keeps running and your browser remembers the setting.
 
 [h2]During a run[/h2]
 Keep the tab open and avoid clicking the comic while the script is running. When the panel says it’s waiting for the cricket, keep the mouse still for up to three minutes.
@@ -52,14 +48,25 @@ Press [b]Esc[/b] or click [b]Stop[/b] to interrupt a run. The current tab rememb
 
 After the tuning fork sequence, [b]click the portal at the bottom of the comic yourself[/b] to finish collecting the stamp.
 
-If the script stops, compare your scene with the screenshots in the original guide. When reporting a problem in the comments, include the stage name, your browser and the message shown in the panel. This is an unofficial script. Changes to Klei’s website may affect individual steps. Klei handles all rewards.
-
 [h2]Updates[/h2]
-The script link under Installation always points to the latest version. To update manually, open it, confirm the update in Tampermonkey and reload the puzzle page. [url=https://github.com/TheChakOff/exspectamus/blob/main/CHANGELOG.md]View the changelog on GitHub[/url].
+The script link in the first section always points to the latest version. To update manually, open it, confirm the update in Tampermonkey and reload the puzzle page. [url=https://github.com/TheChakOff/exspectamus/blob/main/CHANGELOG.md]View the changelog on GitHub[/url].
+
+If automatic updates are enabled, Tampermonkey periodically checks for new versions.
+
+[h2]Troubleshooting[/h2]
+[list]
+[*][b]No panel?[/b] Make sure the script is enabled and your browser allows Tampermonkey to run userscripts on the puzzle site. Refresh the tab.
+[*][b]Script stopped?[/b] Save the message from the panel, check for updates and make sure the previous puzzle is complete. Reload the page and select the appropriate scene.
+[*][b]Still stuck?[/b] Leave a comment or [url=https://github.com/TheChakOff/exspectamus/issues]report the issue on GitHub[/url]. Include the stage, script version, browser and exact error message with any codes. A screenshot with personal details hidden also helps.
+[/list]
 
 [h2]Credits and source code[/h2]
 [list]
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756]Original guide by sant rise[/url]
 [*][url=https://github.com/SITUVNgcd/DSTExspectamusSolver]Original puzzle solver by Krayers and SITUVNgcd[/url]
-[*][url=https://github.com/TheChakOff/exspectamus]Tampermonkey version and GNU AGPL v3 license[/url]
+[*][url=https://github.com/TheChakOff/exspectamus]TheChakOff — Tampermonkey adaptation, source code and GNU AGPL v3 license[/url]
 [/list]
+
+Thanks to sant rise for the detailed walkthrough and to everyone who reports issues. If this guide helped you, add it to your favorites or share it with friends.
+
+This is an unofficial community project. Changes to Klei’s website may affect the script. Klei handles all rewards.

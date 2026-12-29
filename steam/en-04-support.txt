@@ -1,0 +1,22 @@
+[h2]Updates[/h2]
+The script link in the first section always points to the latest version. To update manually, open it, confirm the update in Tampermonkey and reload the puzzle page. [url=https://github.com/TheChakOff/exspectamus/blob/main/CHANGELOG.md]View the changelog on GitHub[/url].
+
+If automatic updates are enabled, Tampermonkey periodically checks for new versions.
+
+[h2]Troubleshooting[/h2]
+[list]
+[*][b]No panel?[/b] Make sure the script is enabled and your browser allows Tampermonkey to run userscripts on the puzzle site. Refresh the tab.
+[*][b]Script stopped?[/b] Save the message from the panel, check for updates and make sure the previous puzzle is complete. Reload the page and select the appropriate scene.
+[*][b]Still stuck?[/b] Leave a comment or [url=https://github.com/TheChakOff/exspectamus/issues]report the issue on GitHub[/url]. Include the stage, script version, browser and exact error message with any codes. A screenshot with personal details hidden also helps.
+[/list]
+
+[h2]Credits and source code[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756]Original guide by sant rise[/url]
+[*][url=https://github.com/SITUVNgcd/DSTExspectamusSolver]Original puzzle solver by Krayers and SITUVNgcd[/url]
+[*][url=https://github.com/TheChakOff/exspectamus]TheChakOff — Tampermonkey adaptation, source code and GNU AGPL v3 license[/url]
+[/list]
+
+Thanks to sant rise for the detailed walkthrough and to everyone who reports issues. If this guide helped you, add it to your favorites or share it with friends.
+
+This is an unofficial community project. Changes to Klei’s website may affect the script. Klei handles all rewards.

@@ -1,0 +1,13 @@
+[h2]Which route should I choose?[/h2]
+[list]
+[*][b]Full guide with stamps[/b] covers the mixtures, radio, lenses, petals, laboratory and optional puzzles.
+[*][b]Shortcut to the finale[/b] starts outside the building at night. After the hatch and bowl, the script goes straight to the piano clock. Choose the full route if you want to assemble the radio and unlock B.U.D.D.Y.
+[*][b]Stamps only[/b] covers the remaining radio parts, radio combinations, the oscilloscope, resin bucket and tuning fork. You’ll need the magnifier, the first five radio parts and access to the lab.
+[/list]
+
+[h2]Where should I resume?[/h2]
+Compare your scene with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3702609756]screenshots in the guide by sant rise[/url]. Choose a stage by name. The numbers in the screenshots and the script differ.
+
+For example, if you see vials around a helmet, select [b]Memory helmet[/b] and click [b]One stage[/b]. If a stage is missing from the menu, switch to the full route.
+
+Selecting a stage does not unlock rooms or items. If a room is still locked, finish the preceding puzzle first.
