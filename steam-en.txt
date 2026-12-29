@@ -37,6 +37,14 @@ Stage numbers in the panel differ from the numbers in the original screenshots. 
 [*]Helmet from Memories → [b]41. Memory helmet[/b]
 [/list]
 
+[h2]How to see where the script clicks[/h2]
+Version 1.2.0 adds a [b]Follow clicks[/b] checkbox to the panel. It’s on by default. The page scrolls to each target and stays still when the target is already in clear view.
+[list]
+[*]A [b]yellow ring[/b] shows where the script is about to click and pulses as it clicks.
+[*]A [b]blue line[/b] shows the start and end points of each drag.
+[/list]
+Prefer to scroll through the comic yourself? Uncheck [b]Follow clicks[/b] at any time. The script keeps running and your browser remembers the setting. If the checkbox is missing, update the script using the link under Installation and reload the puzzle page.
+
 [h2]During a run[/h2]
 Keep the tab open and avoid clicking the comic while the script is running. When the panel says it’s waiting for the cricket, keep the mouse still for up to three minutes.
 
