@@ -2,7 +2,7 @@ Title
 Exspectamus ARG — Wagstaff’s Puzzle Solver and Stamp Collection [RU/EN]
 
 Short description
-A Tampermonkey script with an English and Russian interface. Run a single stage, take the shortcut to the finale, or follow the full walkthrough and collect stamps. Based on the guide by sant rise.
+Earn 5,000 Klei Points for solving Wagstaff’s Exspectamus ARG in Don’t Starve Together! Use the Tampermonkey script to solve a tricky stage or play through the full puzzle.
 
 Guide text (BBCode)
 [h1]Exspectamus — how to solve Wagstaff’s puzzle[/h1]
